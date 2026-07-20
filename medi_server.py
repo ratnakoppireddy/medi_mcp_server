@@ -183,6 +183,20 @@ def log_symptom(patient_id: str, symptom: str, severity: str) -> str:
     save_patients()
 
     return f"Symptom logged for {patients[patient_id]['name']}: {symptom} ({severity})"
+@mcp.tool()
+def delete_patient(patient_id: str) -> str:
+    """Delete a patient record permanently
+    Args:
+        patient_id: the patient's unique ID to delete
+    """
+    if patient_id not in patients:
+        return f"No patient found with ID {patient_id}."
+
+    name = patients[patient_id]["name"]
+    del patients[patient_id]
+    save_patients()
+
+    return f"Patient {name} (ID: {patient_id}) has been deleted."
 
 @mcp.tool()
 def view_symptom_history(patient_id: str) -> str:
